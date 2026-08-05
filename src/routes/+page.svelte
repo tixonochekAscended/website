@@ -104,7 +104,7 @@
   </InfoCard>
 </div>
 
-<div class="text-center p-3 text-2xl font-semibold"> 
+<div class="text-center p-3 text-2xl font-semibold">
   🇺🇦 From Ukraine <span class="hidden lg:inline">•</span>
   <br class="lg:hidden" /> <em class="whitespace-nowrap">#STOP_WAR_IN_UKRAINE</em>
 </div>
@@ -132,7 +132,7 @@
     </TimelineItem>
 
     <TimelineItem isLast title="The Present">
-      At the moment, I am shifting my focus from high-level exploration to lower level engineering. Embedded programming is what I am currently leaning towards and interested in the most, but it's worth keeping in mind that my preferences could still change. <Acc><Icon name="rust"/>Rust</Acc>, <Acc><Icon name="c"/></Acc> & <Acc><Icon name="cpp"/>C++</Acc> are all languages that I will need to perfect if I wanna actually succeed as an embedded systems engineer. Will I commit to that? We'll see rather soon.
+        At the moment, I am shifting my focus from high-level exploration to lower level engineering. Embedded programming is what I am currently leaning towards and interested in the most, but it's worth keeping in mind that my preferences could still change. <Acc><Icon name="c"/></Acc> & <Acc><Icon name="cpp"/>C++</Acc> (<Acc><Icon name="rust"/>Rust</Acc> would prove useful as well) are languages that I will need to learn if I wanna actually succeed as an embedded systems engineer. Will I commit to that? We'll see rather soon.
     </TimelineItem>
   </Timeline>
 </TSection>
