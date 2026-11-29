@@ -83,20 +83,16 @@
 </div>
 
 <TSection title="TL;DR">
-  My name is Tykhon. Driven by curiosity, I started coding at 8 years old. Rather than focusing on a single niche or building a large portfolio, I have spent my time exploring a wide range of languages and technologies, which sparked my passion for programming language creation. I have also created a thriving Ukrainian Discord community for developers. I am a native speaker of Ukrainian, Russian, and Polish, fluent in English, and a dedicated student who is currently researching possible career paths, while leaning towards embedded systems. I wholeheartedly support open-source software.
+  My name is Tykhon. Driven by curiosity, I started coding at 8 years old. Rather than focusing on a single niche or building a large portfolio, I have spent my time exploring a wide range of languages and technologies, which sparked my passion for programming language creation. I have also created a thriving Ukrainian Discord community for developers. I am a native speaker of Ukrainian, Russian, and Polish, fluent in English, and a dedicated student who is currently researching possible career paths. I wholeheartedly support open-source software.
 </TSection>
 
-<div class="lg:grid lg:grid-cols-4 mt-2">
+<div class="lg:grid lg:grid-cols-3 mt-2">
   <InfoCard emoji="🛠️" title="Tech Explorer">
     Instead of sticking to one niche, I experiment with diverse technologies and programming languages.
   </InfoCard>
 
   <InfoCard emoji="🚀" title="Language Creator">
     I have a passion for designing and building my own programming languages from the ground up.
-  </InfoCard>
-
-  <InfoCard emoji="🔌" title="Embedded Systems">
-    I am currently researching low-level engineering and embedded programming.
   </InfoCard>
 
   <InfoCard emoji="🌍" title="Open Source">
@@ -132,13 +128,13 @@
     </TimelineItem>
 
     <TimelineItem isLast title="The Present">
-        At the moment, I am shifting my focus from high-level exploration to lower level engineering. Embedded programming is what I am currently leaning towards and interested in the most, but it's worth keeping in mind that my preferences could still change. <Acc><Icon name="c"/></Acc> & <Acc><Icon name="cpp"/>C++</Acc> (<Acc><Icon name="rust"/>Rust</Acc> would prove useful as well) are languages that I will need to learn if I wanna actually succeed as an embedded systems engineer. Will I commit to that? We'll see rather soon.
+        At the moment, I'm figuring things out and looking into different career paths to see where I want to focus on and where I'd like to grow.
     </TimelineItem>
   </Timeline>
 </TSection>
 
 <TSection title="What I build">
-  As I've stated before, rather than focusing on a single niche, I have spent my time exploring a wide range of languages and technologies. That exploration sparked my passion for creating programming languages. Over the course of the last 2 years, I have built four of them — some esoteric, others more traditional. I have successfully built and organized a thriving Ukrainian Discord community for developers and programmers, which continues to be a priceless community management and leadership experience for me to this day. In light of my latest interests and lean towards embedded systems and hardware, I've recently hand-soldered and assembled a custom mechanical keyboard for myself, which makes programming more comfortable than ever before. I plan on expanding my portfolio with impressive, valuable projects as soon as possible — after all, I seem to have finally found the right direction for me.
+  As I've stated before, rather than focusing on a single niche, I have spent my time exploring a wide range of languages and technologies. That exploration sparked my passion for creating programming languages. Over the course of the last 2 years, I have built four of them — some esoteric, others more traditional. I have successfully built and organized a thriving Ukrainian Discord community for developers and programmers, which continues to be a priceless community management and leadership experience for me to this day. In light of my latest interests and lean towards hardware, I've recently hand-soldered and assembled a custom mechanical keyboard for myself, which makes programming more comfortable than ever before. I plan on expanding my portfolio with more projects as soon as possible.
   <TAnchor href="/projects/">Check my projects out for yourself!</TAnchor>
 </TSection>
 
@@ -175,7 +171,7 @@
       allowtransparency="true"
       frameborder="0"
       sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
-      title="Discord–віджет"
+      title="Discord-віджет"
     ></iframe>
   </div>
 </TSection>
