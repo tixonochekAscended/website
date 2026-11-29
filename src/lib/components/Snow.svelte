@@ -5,8 +5,10 @@
     let ctx;
     let flakes = [];
     let w, h;
+    let animationFrameId;
+    let isVisible = true;
 
-    const flakeCount = 200;
+    const flakeCount = 150;
     const minSpeed = 0.5;
     const maxSpeed = 1.5;
 
@@ -14,11 +16,10 @@
         flakes = Array.from({ length: flakeCount }, () => ({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: Math.random() * 2 + 0.5, // Smaller flakes
+            r: Math.random() * 2 + 0.5,
             speed: Math.random() * (maxSpeed - minSpeed) + minSpeed,
-            sway: Math.random() * 1, // Individual sway frequency
-            offset: Math.random() * Math.PI * 2, // Random starting phase
-            opacity: Math.random() * 0.4 + 0.1, // Much lighter/softer
+            offset: Math.random() * Math.PI * 2,
+            opacityTier: Math.floor((Math.random() * 0.4 + 0.1) * 5) / 5,
         }));
     }
 
@@ -26,25 +27,30 @@
         if (!ctx) return;
         ctx.clearRect(0, 0, w, h);
 
-        for (let f of flakes) {
+        const opacityLevels = [0.1, 0.2, 0.3, 0.4, 0.5];
+
+        for (const alpha of opacityLevels) {
             ctx.beginPath();
-            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-            // Create a soft glow effect for each flake
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+
+            for (let f of flakes) {
+                if (Math.abs(f.opacityTier - alpha) < 0.05) {
+                    ctx.moveTo(f.x + f.r, f.y);
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                }
+            }
             ctx.fill();
         }
+
         update();
     }
 
     function update() {
         for (let f of flakes) {
-            // Vertical movement
             f.y += f.speed;
-            // Horizontal sway - very gentle sine wave
             f.x += Math.sin(f.offset) * 0.3;
             f.offset += 0.01;
 
-            // Reset flake when it hits bottom or leaves sides
             if (f.y > h + 10) {
                 f.y = -10;
                 f.x = Math.random() * w;
@@ -56,27 +62,39 @@
 
     onMount(() => {
         ctx = canvas.getContext("2d");
+        const dpr = window.devicePixelRatio || 1;
+
         const resize = () => {
             w = window.innerWidth;
             h = window.innerHeight;
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            canvas.style.width = `${w}px`;
+            canvas.style.height = `${h}px`;
+            ctx.scale(dpr, dpr);
             initFlakes();
         };
 
         window.addEventListener("resize", resize);
         resize();
 
-        let frame;
         const loop = () => {
-            draw();
-            frame = requestAnimationFrame(loop);
+            if (isVisible) {
+                draw();
+            }
+            animationFrameId = requestAnimationFrame(loop);
         };
         loop();
 
+        const handleVisibilityChange = () => {
+            isVisible = !document.hidden;
+        };
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+
         return () => {
-            cancelAnimationFrame(frame);
+            cancelAnimationFrame(animationFrameId);
             window.removeEventListener("resize", resize);
+            document.removeEventListener("visibilitychange", handleVisibilityChange);
         };
     });
 </script>

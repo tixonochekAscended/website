@@ -8,43 +8,67 @@
         spacing = 0.15
     } = $props();
 
-    let cursor = { x: 0, y: 0 };
-    let trail = $derived(
-        Array(trailLength).fill({ x: 0, y: 0 })
-    );
+    let canvas;
+    let ctx;
+    let w, h;
+    let cursor = { x: -100, y: -100 };
+    let trail = [];
+    let animationFrameId;
 
     function handleMouseMove(event) {
         cursor = { x: event.clientX, y: event.clientY };
     }
 
     onMount(() => {
+        ctx = canvas.getContext("2d");
+        const dpr = window.devicePixelRatio || 1;
+
+        const resize = () => {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            canvas.style.width = `${w}px`;
+            canvas.style.height = `${h}px`;
+            ctx.scale(dpr, dpr);
+        };
+
+        window.addEventListener("resize", resize);
         window.addEventListener("mousemove", handleMouseMove);
+        resize();
+
+        trail = Array.from({ length: trailLength }, () => ({ x: cursor.x, y: cursor.y }));
 
         const animate = () => {
-            let prev = cursor;
-            trail = trail.map((point, i) => {
-                const x = point.x + (prev.x - point.x) * spacing;
-                const y = point.y + (prev.y - point.y) * spacing;
-                prev = { x, y };
-                return { x, y };
-            });
+            ctx.clearRect(0, 0, w, h);
 
-            requestAnimationFrame(animate);
+            let prev = cursor;
+            for (let i = 0; i < trail.length; i++) {
+                const point = trail[i];
+                point.x += (prev.x - point.x) * spacing;
+                point.y += (prev.y - point.y) * spacing;
+                prev = { x: point.x, y: point.y };
+
+                const alpha = ((i + 1) / trailLength) * 0.1;
+                const rgb = config.winterTheme ? "237, 123, 123" : "173, 216, 230";
+
+                ctx.beginPath();
+                ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+                ctx.arc(point.x, point.y, size / 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            animationFrameId = requestAnimationFrame(animate);
         };
         animate();
 
-        return () => window.removeEventListener("mousemove", handleMouseMove);
+        return () => {
+            cancelAnimationFrame(animationFrameId);
+            window.removeEventListener("resize", resize);
+            window.removeEventListener("mousemove", handleMouseMove);
+        };
     });
 </script>
 
-{#each trail as point, i}
-    <div
-        class="fixed pointer-events-none rounded-full z-[9999] opacity-10"
-        style="
-    width: {size}px;
-    height: {size}px;
-    transform: translate3d({point.x - size / 2}px, {point.y - size / 2}px, 0);
-    background: rgba({config.winterTheme ? '237, 123, 123' : '173, 216, 230'}, {(i + 1) / trailLength});
-  "
-    ></div>
-{/each}
+<!-- svelte-ignore element_invalid_self_closing_tag -->
+<canvas bind:this={canvas} class="fixed inset-0 pointer-events-none z-[9999]" />

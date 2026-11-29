@@ -1,5 +1,5 @@
 export const config = {
-    winterTheme: false,
+    winterTheme: true,
 
     navItems: [
       {
