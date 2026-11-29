@@ -19,10 +19,10 @@
     {#if projects.length % 2 == 0}
         <div class="columns-1 lg:columns-2 space-y-4">
             {#each projects as proj (proj.name)}
-                <ProjectCard 
-                    href={proj.url} 
-                    name={proj.name} 
-                    description={proj.description} 
+                <ProjectCard
+                    href={proj.url}
+                    name={proj.name}
+                    description={proj.description}
                     img={proj.img}
                     projIcons={proj.icons}
                 />
@@ -31,10 +31,10 @@
     {:else}
         <div class="columns-1 lg:columns-2 space-y-4">
             {#each projects.slice(0, -1) as proj (proj.name)}
-                <ProjectCard 
-                    href={proj.url} 
-                    name={proj.name} 
-                    description={proj.description} 
+                <ProjectCard
+                    href={proj.url}
+                    name={proj.name}
+                    description={proj.description}
                     img={proj.img}
                     projIcons={proj.icons}
                 />
@@ -43,10 +43,10 @@
 
         <div class="flex justify-center items-center">
           <div class="lg:w-[60%]">
-            <ProjectCard s
-                href={projects.at(-1).url} 
-                name={projects.at(-1).name} 
-                description={projects.at(-1).description} 
+            <ProjectCard
+                href={projects.at(-1).url}
+                name={projects.at(-1).name}
+                description={projects.at(-1).description}
                 img={projects.at(-1).img}
                 projIcons={projects.at(-1).icons}
             />
