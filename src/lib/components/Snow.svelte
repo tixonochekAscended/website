@@ -1,103 +1,104 @@
 <script>
     import { onMount } from "svelte";
 
-    let canvas;
-    let ctx;
-    let flakes = [];
-    let w, h;
-    let animationFrameId;
-    let isVisible = true;
-
     const flakeCount = 150;
     const minSpeed = 0.5;
     const maxSpeed = 1.5;
+    const TAU = Math.PI * 2;
 
-    function initFlakes() {
-        flakes = Array.from({ length: flakeCount }, () => ({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: Math.random() * 2 + 0.5,
-            speed: Math.random() * (maxSpeed - minSpeed) + minSpeed,
-            offset: Math.random() * Math.PI * 2,
-            opacityTier: Math.floor((Math.random() * 0.4 + 0.1) * 5) / 5,
-        }));
-    }
-
-    function draw() {
-        if (!ctx) return;
-        ctx.clearRect(0, 0, w, h);
-
-        const opacityLevels = [0.1, 0.2, 0.3, 0.4, 0.5];
-
-        for (const alpha of opacityLevels) {
-            ctx.beginPath();
-            ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-
-            for (let f of flakes) {
-                if (Math.abs(f.opacityTier - alpha) < 0.05) {
-                    ctx.moveTo(f.x + f.r, f.y);
-                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                }
-            }
-            ctx.fill();
-        }
-
-        update();
-    }
-
-    function update() {
-        for (let f of flakes) {
-            f.y += f.speed;
-            f.x += Math.sin(f.offset) * 0.3;
-            f.offset += 0.01;
-
-            if (f.y > h + 10) {
-                f.y = -10;
-                f.x = Math.random() * w;
-            }
-            if (f.x > w + 10) f.x = -5;
-            if (f.x < -10) f.x = w + 5;
-        }
-    }
+    let canvas;
 
     onMount(() => {
-        ctx = canvas.getContext("2d");
-        const dpr = window.devicePixelRatio || 1;
+        const ctx = canvas.getContext("2d");
+        let w = window.innerWidth;
+        let h = window.innerHeight;
+        let frame;
+        let last = 0;
+
+        // Flakes are grouped by opacity once, not filtered every frame.
+        // Tier 0 flakes were never drawn, so they aren't created.
+        const dim = [];
+        const bright = [];
+        for (let i = 0; i < flakeCount; i++) {
+            const tier = Math.floor((Math.random() * 0.4 + 0.1) * 5);
+            if (tier === 0) continue;
+            (tier === 1 ? dim : bright).push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 2 + 0.5,
+                speed: Math.random() * (maxSpeed - minSpeed) + minSpeed,
+                offset: Math.random() * TAU,
+            });
+        }
+        const layers = [
+            { color: "rgba(255, 255, 255, 0.2)", flakes: dim },
+            { color: "rgba(255, 255, 255, 0.4)", flakes: bright },
+        ];
+
+        const loop = (now) => {
+            // Elapsed time in 60 Hz frames, capped to avoid jumps after a stall
+            const step = last ? Math.min((now - last) * 0.06, 3) : 1;
+            last = now;
+            ctx.clearRect(0, 0, w, h);
+
+            for (const { color, flakes } of layers) {
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    ctx.moveTo(f.x + f.r, f.y);
+                    ctx.arc(f.x, f.y, f.r, 0, TAU);
+
+                    // Move after adding to the path, ready for the next frame
+                    f.y += f.speed * step;
+                    f.x += Math.sin(f.offset) * 0.3 * step;
+                    f.offset += 0.01 * step;
+
+                    if (f.y > h + 10) {
+                        f.y = -10;
+                        f.x = Math.random() * w;
+                    }
+                    if (f.x > w + 10) f.x = -5;
+                    else if (f.x < -10) f.x = w + 5;
+                }
+                ctx.fill();
+            }
+
+            frame = requestAnimationFrame(loop);
+        };
 
         const resize = () => {
+            const oldW = w;
+            const oldH = h;
+            const dpr = window.devicePixelRatio || 1;
             w = window.innerWidth;
             h = window.innerHeight;
             canvas.width = w * dpr;
             canvas.height = h * dpr;
             canvas.style.width = `${w}px`;
             canvas.style.height = `${h}px`;
-            ctx.scale(dpr, dpr);
-            initFlakes();
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            // Stretch existing flakes to the new size instead of regenerating them
+            const scaleX = oldW ? w / oldW : 1;
+            const scaleY = oldH ? h / oldH : 1;
+            for (const { flakes } of layers) {
+                for (const f of flakes) {
+                    f.x *= scaleX;
+                    f.y *= scaleY;
+                }
+            }
         };
 
         window.addEventListener("resize", resize);
         resize();
-
-        const loop = () => {
-            if (isVisible) {
-                draw();
-            }
-            animationFrameId = requestAnimationFrame(loop);
-        };
-        loop();
-
-        const handleVisibilityChange = () => {
-            isVisible = !document.hidden;
-        };
-        document.addEventListener("visibilitychange", handleVisibilityChange);
+        frame = requestAnimationFrame(loop);
 
         return () => {
-            cancelAnimationFrame(animationFrameId);
+            cancelAnimationFrame(frame);
             window.removeEventListener("resize", resize);
-            document.removeEventListener("visibilitychange", handleVisibilityChange);
         };
     });
 </script>
 
-<!-- svelte-ignore element_invalid_self_closing_tag -->
-<canvas bind:this={canvas} class="fixed inset-0 pointer-events-none z-[9998]" />
+<canvas bind:this={canvas} class="fixed inset-0 pointer-events-none z-[9998]"></canvas>

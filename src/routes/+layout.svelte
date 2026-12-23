@@ -6,7 +6,6 @@
   import icon_xmas from "$lib/assets/favicon_xmas.jpg";
   import banner from "$lib/assets/tixonochek_banner.png";
   import Background from "$lib/components/Background.svelte";
-  import CursorEff from "$lib/components/CursorEff.svelte";
   import NavBar from "$lib/components/NavBar.svelte";
   import Snow from "$lib/components/Snow.svelte";
   import { config } from "$lib/config";
@@ -72,10 +71,6 @@
 {#if config.winterTheme}
   <Snow />
 {/if}
-
-<div class="hidden lg:flex">
-  <CursorEff spacing="0.4" />
-</div>
 
 <div class="flex flex-col min-h-screen">
   <div class="text-2xl">
