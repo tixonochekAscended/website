@@ -24,7 +24,7 @@
         <div
             class="p-2 lg:p-0 text-tBLUE font-bold text-xl inline-block transition ease-in-out duration-300 lg:mr-2 group-hover:translate-x-[2.5px]"
         >
-            =>>
+            =>
         </div>
     </div>
 </a>
