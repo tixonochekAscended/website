@@ -8,7 +8,7 @@
     import Background from "$lib/components/Background.svelte";
     import NavBar from "$lib/components/NavBar.svelte";
     import Snow from "$lib/components/Snow.svelte";
-    import { config } from "$lib/config";
+    import { settings } from "$lib/settings.svelte.js";
     import Footer from "$lib/components/Footer.svelte";
 </script>
 
@@ -42,9 +42,9 @@
 
     <!-- SEO ^^^ -->
 
-    <link rel="icon" href={config.winterTheme ? icon_xmas : icon} />
+    <link rel="icon" href={settings.winter ? icon_xmas : icon} />
 
-    {#if config.winterTheme}
+    {#if settings.winter}
         <style type="text/tailwindcss">
             @theme {
                 --color-tYELLOW: #b1edb4;
@@ -67,11 +67,22 @@
             }
         </style>
     {/if}
+
+    <style>
+        html[data-reduced-motion] *,
+        html[data-reduced-motion] *::before,
+        html[data-reduced-motion] *::after {
+            transition: none !important;
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+        }
+    </style>
 </svelte:head>
 
 <Background />
 
-{#if config.winterTheme}
+{#if settings.winter && !settings.reducedMotion}
     <Snow />
 {/if}
 
@@ -84,8 +95,8 @@
         {#key data.pathname}
             <div
                 class="p-3 lg:p-7 mt-35 text-stone-300 max-w-[1300px] mx-auto"
-                in:fly={{ y: 20, duration: 300, delay: 150 }}
-                out:fade={{ duration: 150 }}
+                in:fly={{ y: 20, duration: settings.reducedMotion ? 0 : 300, delay: settings.reducedMotion ? 0 : 150 }}
+                out:fade={{ duration: settings.reducedMotion ? 0 : 150 }}
             >
                 {@render children?.()}
             </div>

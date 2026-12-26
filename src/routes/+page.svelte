@@ -6,7 +6,7 @@
     import InfoCard from "$lib/components/InfoCard.svelte";
     import ConnectionCard from "$lib/components/ConnectionCard.svelte";
     import { projs } from "$lib/projects";
-    import { config } from "$lib/config";
+    import { settings } from "$lib/settings.svelte.js";
     import TAnchor from "$lib/components/TAnchor.svelte";
     import Icon from "$lib/components/Icon.svelte";
 
@@ -19,7 +19,7 @@
 
 <div class="flex justify-center items-center flex-col">
     <div
-        class="min-[960px]:max-[1150px]:scale-85 text-center border-1 {config.winterTheme
+        class="min-[960px]:max-[1150px]:scale-85 text-center border-1 {settings.winter
             ? 'border-[#ffffff]/40 bg-[#131316]'
             : 'border-tBLUE/20 bg-gray-950'} p-3 lg:p-10 m-3 rounded-xl"
     >

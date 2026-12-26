@@ -11,17 +11,43 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&display=swap"
             rel="stylesheet"
         />
 
         <style>
             .custom_font {
-                font-family:
-                    "Jetbrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-                    "Courier New", monospace;
+                font-family: var(--site-font, "JetBrains Mono", monospace);
+                font-variation-settings: var(--site-font-variation, normal);
+                font-feature-settings: var(--site-font-features, normal);
             }
         </style>
+
+        <style>
+            html[data-pending] body {
+                visibility: hidden;
+            }
+        </style>
+
+        <script>
+            try {
+                const root = document.documentElement;
+                const vars = JSON.parse(localStorage.getItem("fontVars") || "{}");
+
+                for (const [name, value] of Object.entries(vars)) {
+                    root.style.setProperty(name, value);
+                }
+
+                const motion = localStorage.getItem("motion");
+                const reduce = motion ? motion === "reduce" : matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+                if (localStorage.getItem("winter") === "off" || reduce) {
+                    root.setAttribute("data-pending", "");
+                    // safety net in case the app never loads
+                    setTimeout(() => root.removeAttribute("data-pending"), 2000);
+                }
+            } catch {}
+        </script>
     </head>
 
     <body data-sveltekit-preload-data="hover">
