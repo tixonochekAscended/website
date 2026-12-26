@@ -15,8 +15,6 @@
         let frame;
         let last = 0;
 
-        // Flakes are grouped by opacity once, not filtered every frame.
-        // Tier 0 flakes were never drawn, so they aren't created.
         const dim = [];
         const bright = [];
         for (let i = 0; i < flakeCount; i++) {
@@ -36,7 +34,6 @@
         ];
 
         const loop = (now) => {
-            // Elapsed time in 60 Hz frames, capped to avoid jumps after a stall
             const step = last ? Math.min((now - last) * 0.06, 3) : 1;
             last = now;
             ctx.clearRect(0, 0, w, h);
@@ -49,7 +46,6 @@
                     ctx.moveTo(f.x + f.r, f.y);
                     ctx.arc(f.x, f.y, f.r, 0, TAU);
 
-                    // Move after adding to the path, ready for the next frame
                     f.y += f.speed * step;
                     f.x += Math.sin(f.offset) * 0.3 * step;
                     f.offset += 0.01 * step;
@@ -79,7 +75,6 @@
             canvas.style.height = `${h}px`;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            // Stretch existing flakes to the new size instead of regenerating them
             const scaleX = oldW ? w / oldW : 1;
             const scaleY = oldH ? h / oldH : 1;
             for (const { flakes } of layers) {

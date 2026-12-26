@@ -4,7 +4,7 @@
 
 <div class="relative pl-12 pb-12 last:pb-0">
     <div
-        class="absolute left-0 top-1 w-4 h-4 rounded-full ring-2 ring-{isLast ? "tYELLOW" : "tBLUE"}/20 {isLast
+        class="absolute left-0 top-1 w-4 h-4 rounded-full ring-2 ring-{isLast ? 'tYELLOW' : 'tBLUE'}/20 {isLast
             ? 'bg-tYELLOW'
             : 'bg-tBLUE'}"
     ></div>

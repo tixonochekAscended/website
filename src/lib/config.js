@@ -2,19 +2,19 @@ export const config = {
     winterTheme: true,
 
     navItems: [
-      {
-        "name": "Home",
-        "href": "/"
-      },
+        {
+            name: "Home",
+            href: "/",
+        },
 
-      {
-        "name": "Projects",
-        "href": "/projects/"
-      },
+        {
+            name: "Projects",
+            href: "/projects/",
+        },
 
-      {
-        "name": "Contact",
-        "href": "/#contact"
-      }
-    ]
-}
+        {
+            name: "Contact",
+            href: "/#contact",
+        },
+    ],
+};
