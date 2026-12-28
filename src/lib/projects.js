@@ -79,6 +79,14 @@ export const projs = [
     },
 
     {
+        name: "symtix",
+        description:
+            'A simple emoji picker I made for myself as a replacement to Rofi & Bemoji.',
+        url: "https://github.com/tixonochekAscended/symtix",
+        icons: ["python", "git"],
+    },
+
+    {
         name: "Luanite",
         description:
             "The project builder designed to package Lua applications into standalone, self-contained executables.",
