@@ -49,7 +49,7 @@
             @theme {
                 --color-tYELLOW: #b1edb4;
                 --color-tYELLOW-light: #ecfccb;
-                --color-tBLUE: #ed7b7b;
+                --color-tBLUE: #ef9797;
                 --color-tBLUE-muted: #100a0e;
                 --color-tBLUE-mutish: #1c1114;
                 --color-tBLUE-light: #f99d9d;
@@ -94,7 +94,7 @@
     <main class="flex-grow">
         {#key data.pathname}
             <div
-                class="p-3 lg:p-7 mt-35 text-stone-300 max-w-[1300px] mx-auto"
+                class="p-3 lg:p-7 mt-26 text-stone-300 max-w-[1300px] mx-auto"
                 in:fly={{ y: 20, duration: settings.reducedMotion ? 0 : 300, delay: settings.reducedMotion ? 0 : 150 }}
                 out:fade={{ duration: settings.reducedMotion ? 0 : 150 }}
             >

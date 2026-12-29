@@ -58,10 +58,10 @@
 {/snippet}
 
 <nav
-    class="z-1000 h-30 [&_a]:underline [&_a]:hover:text-tYELLOW-light [&_a]:active:text-tYELLOW-light [&_a]:transition [&_a]:duration-150 fixed top-0 left-0 w-full m-2 lg:m-4 text-tYELLOW"
+    class="z-1000 h-22.5 [&_a]:underline [&_a]:hover:text-tYELLOW-light [&_a]:active:text-tYELLOW-light [&_a]:transition [&_a]:duration-150 fixed top-0 left-0 w-full m-2 lg:m-4 text-tYELLOW"
 >
     <div class="flex justify-between lg:justify-center items-center space-x-12 h-full w-full">
-        <a class="h-full lg:absolute lg:left-0 p-5 lg:p-3" href="/">
+        <a class="h-full lg:absolute lg:left-0 p-3 lg:p-2" href="/">
             <img src={settings.winter ? icon_xmas : icon} alt="(Logo)" class="h-full rounded-3xl" />
         </a>
 
@@ -126,7 +126,7 @@
     <div
         class="{settings.winter
             ? 'border-zinc-800'
-            : 'border-tBLUE/20'} w-full fixed top-0 left-0 h-35 lg:h-39 -z-5 backdrop-blur-{isBlurred
+            : 'border-tBLUE/20'} w-full fixed top-0 left-0 h-26 lg:h-30 -z-5 backdrop-blur-{isBlurred
             ? `xs ${settings.winter ? 'bg-zinc-950/60' : 'bg-gray-950/60'} border-b-1`
             : '0'} transition duration-400"
     ></div>
