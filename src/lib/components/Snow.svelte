@@ -1,99 +1,69 @@
 <script>
     import { onMount } from "svelte";
 
-    const flakeCount = 150;
-    const minSpeed = 0.5;
-    const maxSpeed = 1.5;
-    const TAU = Math.PI * 2;
+    const tile = 600;
+    const fps = 30;
+    const layers = [
+        { count: 11, opacity: 0.2, speed: 30, sway: 20 },
+        { count: 11, opacity: 0.4, speed: 60, sway: -15 },
+    ];
 
-    let canvas;
+    let backgrounds = $state([]);
+
+    const random = (min, max) => min + Math.random() * (max - min);
+
+    function makeTile({ count, opacity }) {
+        let circles = "";
+        for (let i = 0; i < count; i++) {
+            const r = random(0.5, 2.5);
+            circles += `<circle cx="${random(r, tile - r).toFixed(1)}" cy="${random(r, tile - r).toFixed(1)}" r="${r.toFixed(1)}"/>`;
+        }
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${tile}" height="${tile}" fill="white" fill-opacity="${opacity}">${circles}</svg>`;
+        return `url('data:image/svg+xml,${encodeURIComponent(svg).replaceAll("'", "%27")}')`;
+    }
 
     onMount(() => {
-        const ctx = canvas.getContext("2d");
-        let w = window.innerWidth;
-        let h = window.innerHeight;
-        let frame;
-        let last = 0;
-
-        const dim = [];
-        const bright = [];
-        for (let i = 0; i < flakeCount; i++) {
-            const tier = Math.floor((Math.random() * 0.4 + 0.1) * 5);
-            if (tier === 0) continue;
-            (tier === 1 ? dim : bright).push({
-                x: Math.random() * w,
-                y: Math.random() * h,
-                r: Math.random() * 2 + 0.5,
-                speed: Math.random() * (maxSpeed - minSpeed) + minSpeed,
-                offset: Math.random() * TAU,
-            });
-        }
-        const layers = [
-            { color: "rgba(255, 255, 255, 0.2)", flakes: dim },
-            { color: "rgba(255, 255, 255, 0.4)", flakes: bright },
-        ];
-
-        const loop = (now) => {
-            const step = last ? Math.min((now - last) * 0.06, 3) : 1;
-            last = now;
-            ctx.clearRect(0, 0, w, h);
-
-            for (const { color, flakes } of layers) {
-                ctx.fillStyle = color;
-                ctx.beginPath();
-                for (let i = 0; i < flakes.length; i++) {
-                    const f = flakes[i];
-                    ctx.moveTo(f.x + f.r, f.y);
-                    ctx.arc(f.x, f.y, f.r, 0, TAU);
-
-                    f.y += f.speed * step;
-                    f.x += Math.sin(f.offset) * 0.3 * step;
-                    f.offset += 0.01 * step;
-
-                    if (f.y > h + 10) {
-                        f.y = -10;
-                        f.x = Math.random() * w;
-                    }
-                    if (f.x > w + 10) f.x = -5;
-                    else if (f.x < -10) f.x = w + 5;
-                }
-                ctx.fill();
-            }
-
-            frame = requestAnimationFrame(loop);
-        };
-
-        const resize = () => {
-            const oldW = w;
-            const oldH = h;
-            const dpr = window.devicePixelRatio || 1;
-            w = window.innerWidth;
-            h = window.innerHeight;
-            canvas.width = w * dpr;
-            canvas.height = h * dpr;
-            canvas.style.width = `${w}px`;
-            canvas.style.height = `${h}px`;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            const scaleX = oldW ? w / oldW : 1;
-            const scaleY = oldH ? h / oldH : 1;
-            for (const { flakes } of layers) {
-                for (const f of flakes) {
-                    f.x *= scaleX;
-                    f.y *= scaleY;
-                }
-            }
-        };
-
-        window.addEventListener("resize", resize);
-        resize();
-        frame = requestAnimationFrame(loop);
-
-        return () => {
-            cancelAnimationFrame(frame);
-            window.removeEventListener("resize", resize);
-        };
+        backgrounds = layers.map(makeTile);
     });
 </script>
 
-<canvas bind:this={canvas} class="fixed inset-0 pointer-events-none z-[9998]"></canvas>
+<div class="fixed inset-0 overflow-hidden pointer-events-none z-[9998]" aria-hidden="true">
+    {#each backgrounds as background, i}
+        {@const { speed, sway } = layers[i]}
+        <div
+            class="flakes"
+            style:background-image={background}
+            style:--tile="{tile}px"
+            style:--sway="{sway}px"
+            style:--duration="{tile / speed}s"
+            style:--steps={(tile / speed / 4) * fps}
+        ></div>
+    {/each}
+</div>
+
+<style>
+    .flakes {
+        position: absolute;
+        inset: calc(-1 * var(--tile)) -30px 0;
+        will-change: transform;
+        animation: fall var(--duration) steps(var(--steps)) infinite;
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translate3d(0, 0, 0);
+        }
+        25% {
+            transform: translate3d(var(--sway), calc(var(--tile) * 0.25), 0);
+        }
+        50% {
+            transform: translate3d(0, calc(var(--tile) * 0.5), 0);
+        }
+        75% {
+            transform: translate3d(calc(-1 * var(--sway)), calc(var(--tile) * 0.75), 0);
+        }
+        100% {
+            transform: translate3d(0, var(--tile), 0);
+        }
+    }
+</style>
