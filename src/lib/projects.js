@@ -98,7 +98,7 @@ export const projs = [
         name: "pointix",
         category: "tools",
         description:
-            "A Linux tool that lets you ditch your mouse and click, drag & scroll with just your keyboard. Heavily inspired by Neverclick, which doesn't support Linux.",
+            "A Linux tool I use every single day that lets you ditch your mouse and click, drag & scroll with just your keyboard. I made it because similar tools I've seen didn't support Linux and I had my own ideas as well.",
         url: "https://github.com/tixonochekAscended/pointix",
         img: img["scribble.png"],
         icons: ["rust", "ai", "git"],
