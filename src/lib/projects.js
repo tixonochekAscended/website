@@ -95,6 +95,16 @@ export const projs = [
     },
 
     {
+        name: "pointix",
+        category: "tools",
+        description:
+            "A Linux tool that lets you ditch your mouse and click, drag & scroll with just your keyboard. Heavily inspired by Neverclick, which doesn't support Linux.",
+        url: "https://github.com/tixonochekAscended/pointix",
+        img: img["scribble.png"],
+        icons: ["rust", "ai", "git"],
+    },
+
+    {
         name: "symtix",
         category: "tools",
         description:
