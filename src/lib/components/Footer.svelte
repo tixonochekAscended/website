@@ -5,7 +5,7 @@
 <footer
     class="z-25 mt-auto w-full flex justify-between items-center gap-3 px-4 sm:px-6 lg:px-8 py-2 border-t-1 border-tBLUE/20 bg-tBLUE-muted text-tBLUE text-base sm:text-lg"
 >
-    <span>© 2026 tixonochek</span>
+    <span>© 2027 tixonochek</span>
 
     <button
         onclick={toggleReducedMotion}
